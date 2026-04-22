@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Savadli — Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f19;
+        --surface: #0f172a;
+        --surface2: #111827;
+        --stroke: rgba(255, 255, 255, 0.1);
+        --text: #e5e7eb;
+        --muted: rgba(229, 231, 235, 0.72);
+        --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      }
+      .container {
+        width: min(1000px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+      header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        gap: 12px;
+      }
+      a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 800;
+      }
+      .btn {
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 750;
+      }
+      main {
+        padding: 22px 0 30px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .card {
+        border: 1px solid var(--stroke);
+        background: var(--surface);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 14px;
+      }
+      .title {
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+      .muted {
+        color: var(--muted);
+        font-weight: 650;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .kv {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .k {
+        color: var(--muted);
+        font-weight: 750;
+        font-size: 12px;
+      }
+      .v {
+        font-weight: 850;
+        font-size: 12px;
+        text-align: right;
+      }
+      .badges {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .badge {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        padding: 10px 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .badge strong {
+        font-weight: 900;
+      }
+      .pill {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 800;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+        white-space: nowrap;
+        height: fit-content;
+      }
+      .form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      input {
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-weight: 650;
+        outline: none;
+      }
+      input:focus {
+        border-color: rgba(96, 165, 250, 0.5);
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .note {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 650;
+      }
+      @media (max-width: 920px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .form {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container top">
+        <a href="./index.html">savadli</a>
+        <button class="btn" id="btnLogout" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid">
+        <section class="card" aria-label="Account">
+          <div class="title">Account</div>
+          <div class="muted" id="accountState">Not signed in</div>
+
+          <div class="form" aria-label="Login and Register">
+            <input id="email" placeholder="Email" autocomplete="email" />
+            <input id="password" placeholder="Password (min 8)" type="password" />
+          </div>
+          <div class="actions">
+            <button class="btn" id="btnLogin" type="button">Login</button>
+            <button class="btn" id="btnRegister" type="button">Register</button>
+            <button class="btn" id="btnRefresh" type="button">Refresh profile</button>
+          </div>
+          <div class="note">
+            This is a simple demo page. In production you’ll redirect users to <code>auth.savadli.com</code>.
+          </div>
+        </section>
+
+        <section class="card" aria-label="Unified profile">
+          <div class="title">Unified profile</div>
+          <div class="muted">Badges + coins + progress from all platforms.</div>
+
+          <div class="kv" id="kv"></div>
+          <div class="badges" id="badges"></div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const kv = document.getElementById("kv");
+      const badgesEl = document.getElementById("badges");
+      const accountState = document.getElementById("accountState");
+
+      function row(k, v) {
+        const el = document.createElement("div");
+        el.className = "row";
+        el.innerHTML = '<div class="k"></div><div class="v"></div>';
+        el.querySelector(".k").textContent = k;
+        el.querySelector(".v").textContent = v;
+        return el;
+      }
+
+      function badgeItem(b) {
+        const el = document.createElement("div");
+        el.className = "badge";
+        const left = document.createElement("div");
+        left.innerHTML = "<strong></strong><div class='muted'></div>";
+        left.querySelector("strong").textContent = b.title;
+        left.querySelector(".muted").textContent = new Date(b.earnedAt).toLocaleString();
+        const pill = document.createElement("div");
+        pill.className = "pill";
+        pill.textContent = b.platform;
+        el.append(left, pill);
+        return el;
+      }
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          ...opts,
+          headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+          credentials: "include",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "REQUEST_FAILED");
+        return data;
+      }
+
+      async function refresh() {
+        kv.innerHTML = "";
+        badgesEl.innerHTML = "";
+        try {
+          const data = await api("/me/profile");
+          accountState.textContent = "Signed in as " + data.user.email;
+          kv.append(
+            row("Display name", data.profile.displayName || "-"),
+            row("Coins", String(data.wallet.coins)),
+            row("Code level", String(data.progress.code.level)),
+            row("English streak", String(data.progress.eng.streak)),
+            row("Abi solved", String(data.progress.abi.solved)),
+          );
+          if (!data.badges.length) {
+            badgesEl.append(row("Badges", "No badges yet"));
+          } else {
+            data.badges.forEach((b) => badgesEl.append(badgeItem(b)));
+          }
+        } catch (e) {
+          accountState.textContent = "Not signed in";
+          kv.append(row("Status", "Please login or register."));
+        }
+      }
+
+      async function login() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        await api("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+        await refresh();
+      }
+
+      async function register() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        await api("/auth/register", { method: "POST", body: JSON.stringify({ email, password }) });
+        await refresh();
+      }
+
+      async function logout() {
+        await api("/auth/logout", { method: "POST" });
+        await refresh();
+      }
+
+      document.getElementById("btnLogin").addEventListener("click", () => login().catch(alert));
+      document.getElementById("btnRegister").addEventListener("click", () => register().catch(alert));
+      document.getElementById("btnRefresh").addEventListener("click", () => refresh().catch(() => {}));
+      document.getElementById("btnLogout").addEventListener("click", () => logout().catch(alert));
+
+      refresh();
+    </script>
+  </body>
+</html>
+

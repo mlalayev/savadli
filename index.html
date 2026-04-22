@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Savadli — One account, many platforms</title>
+    <meta
+      name="description"
+      content="Savadli umbrella: one account for Programming, English, and Abituriyent. Badges, coins, diplomas, and progress in one place."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="container header">
+      <a class="brand" href="/" aria-label="Savadli home">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">savadli</span>
+      </a>
+
+      <div class="header__right">
+        <a class="btn btn--ghost btn--sm" href="./profile.html" data-i18n="header.profile"
+          >Profile</a
+        >
+        <label class="lang" for="langSelect">
+          <span class="lang__label" data-i18n="lang.label">Language</span>
+          <select class="lang__select" id="langSelect" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+            <option value="az">AZ</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-label="Savadli umbrella">
+        <div class="hero__content">
+          <p class="pill" data-i18n="hero.pill">One umbrella. One profile. All progress.</p>
+          <h1 data-i18n="hero.title">Savadli — one account for every platform.</h1>
+          <p class="lead" data-i18n="hero.lead">
+            Create one account and use it across Programming, English (IELTS/SAT), and Abituriyent.
+            Badges, coins, and diplomas stay in one profile.
+          </p>
+
+          <div class="hero__actions" role="group" aria-label="Primary actions">
+            <a class="btn btn--primary" href="#platforms" data-i18n="hero.ctaPrimary"
+              >Explore platforms</a
+            >
+            <a class="btn btn--ghost" href="./profile.html" data-i18n="hero.ctaAccount"
+              >Create account / Login</a
+            >
+            <button class="btn btn--ghost" type="button" id="copyShareLink">
+              <span data-i18n="hero.ctaSecondary">Copy share link</span>
+            </button>
+          </div>
+
+          <div class="metrics" aria-label="Highlights">
+            <div class="metric">
+              <div class="metric__k">1</div>
+              <div class="metric__v" data-i18n="metrics.account">Account</div>
+            </div>
+            <div class="metric">
+              <div class="metric__k">3</div>
+              <div class="metric__v" data-i18n="metrics.platforms">Platforms</div>
+            </div>
+            <div class="metric">
+              <div class="metric__k">∞</div>
+              <div class="metric__v" data-i18n="metrics.progress">Progress</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__panel" aria-label="Quick links">
+          <div class="panel">
+            <div class="panel__header">
+              <div>
+                <div class="panel__title" data-i18n="panel.title">Platforms</div>
+                <div class="panel__subtitle" data-i18n="panel.subtitle">Pick a branch to open</div>
+              </div>
+              <span class="status" data-i18n="panel.status">Live</span>
+            </div>
+
+            <div class="panel__grid" id="platforms">
+              <a class="card" href="https://code.savadli.com" target="_blank" rel="noreferrer">
+                <div class="card__top">
+                  <div class="icon icon--code" aria-hidden="true"></div>
+                  <div class="card__meta">
+                    <div class="card__title" data-i18n="cards.code.title">Programming</div>
+                    <div class="card__url">code.savadli.com</div>
+                  </div>
+                </div>
+                <p class="card__desc" data-i18n="cards.code.desc">
+                  Learn to code, solve tasks, build projects, and track your progress.
+                </p>
+                <div class="card__cta">
+                  <span data-i18n="cards.code.cta">Open</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              <a class="card" href="https://eng.savadli.com" target="_blank" rel="noreferrer">
+                <div class="card__top">
+                  <div class="icon icon--eng" aria-hidden="true"></div>
+                  <div class="card__meta">
+                    <div class="card__title" data-i18n="cards.eng.title">English</div>
+                    <div class="card__url">eng.savadli.com</div>
+                  </div>
+                </div>
+                <p class="card__desc" data-i18n="cards.eng.desc">
+                  IELTS + SAT prep, vocabulary, speaking practice, and study streaks.
+                </p>
+                <div class="card__cta">
+                  <span data-i18n="cards.eng.cta">Open</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              <a class="card" href="https://abi.savadli.com" target="_blank" rel="noreferrer">
+                <div class="card__top">
+                  <div class="icon icon--abi" aria-hidden="true"></div>
+                  <div class="card__meta">
+                    <div class="card__title" data-i18n="cards.abi.title">Abituriyent</div>
+                    <div class="card__url">abi.savadli.com</div>
+                  </div>
+                </div>
+                <p class="card__desc" data-i18n="cards.abi.desc">
+                  For abituriyents: subjects, tests, progress tracking, and roadmap.
+                </p>
+                <div class="card__cta">
+                  <span data-i18n="cards.abi.cta">Open</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="panel__footer" id="account">
+              <div class="note">
+                <div class="note__title" data-i18n="notes.oneAccountTitle">
+                  One account across all branches
+                </div>
+                <div class="note__text" data-i18n="notes.oneAccountText">
+                  Shared profile and sign-in for all Savadli subdomains.
+                </div>
+              </div>
+              <div class="note">
+                <div class="note__title" data-i18n="notes.rewardsTitle">Badges, coins, diplomas</div>
+                <div class="note__text" data-i18n="notes.rewardsText">
+                  Achievements in one place, progress per platform.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <div class="footer__left">
+        <div class="footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">S</span>
+          <span class="footer__text">Savadli</span>
+        </div>
+        <div class="footer__muted">© <span id="year"></span> savadli.com</div>
+      </div>
+
+      <div class="footer__right">
+        <a class="footer__link" href="#platforms" data-i18n="footer.platforms">Platforms</a>
+        <a class="footer__link" href="#account" data-i18n="footer.account">One account</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
